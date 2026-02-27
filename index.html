@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteTune Spoon App — UX/UI Prototype</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F5F0E8;
+      --surface: #FEFCF8;
+      --surface2: #EDE8DE;
+      --text: #1A1714;
+      --text-muted: #7A7468;
+      --accent: #D4622A;
+      --accent2: #3B6E5C;
+      --accent3: #C4A24A;
+      --border: #D8D0C4;
+      --sweet: #E8855A;
+      --salt: #5A8FA8;
+      --card: #FFFFFF;
+      --shadow: rgba(26, 23, 20, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FFFFFF;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+      gap: 0;
+    }
+
+    /* Canvas Layout */
+    .canvas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .canvas-title {
+      color: #1A1714;
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      letter-spacing: 0.02em;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    /* Section heading */
+    .section-heading {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-heading .sh-number {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #D4622A;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section-heading .sh-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 38px;
+      color: #1A1714;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .section-heading .sh-desc {
+      font-size: 13px;
+      color: #7A7468;
+      margin-top: 6px;
+    }
+
+    /* Phone wrapper with badge + description */
+    .phone-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+    }
+
+    .phone-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1A1714;
+      color: #F5F0E8;
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .phone-info {
+      margin-top: 36px;
+      text-align: center;
+      max-width: 260px;
+    }
+
+    .phone-info-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1A1714;
+      margin-bottom: 4px;
+    }
+
+    .phone-info-desc {
+      font-size: 11px;
+      color: #7A7468;
+      line-height: 1.6;
+    }
+
+    /* Screens row */
+    .screens-row {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Phone Frame */
+    .phone {
+      width: 320px;
+      background: #1A1714;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-notch {
+      width: 80px;
+      height: 22px;
+      background: #1A1714;
+      border-radius: 0 0 16px 16px;
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 640px;
+      border-radius: 30px;
+      overflow: hidden;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .screen-label {
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #7A7468;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ============ SCREEN 1: Onboarding ============ */
+    .screen-onboarding {
+      background: #1A1714;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 40px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .onb-bg {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 98, 42, 0.25) 0%, transparent 70%);
+      top: -60px;
+      right: -80px;
+    }
+
+    .onb-bg2 {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 110, 92, 0.2) 0%, transparent 70%);
+      bottom: 20px;
+      left: -40px;
+    }
+
+    .onb-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(212, 98, 42, 0.4);
+      z-index: 1;
+    }
+
+    .onb-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: #F5F0E8;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      z-index: 1;
+    }
+
+    .onb-sub {
+      font-size: 13px;
+      color: #9A9490;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      z-index: 1;
+    }
+
+    .onb-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 1;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .onb-link {
+      font-size: 13px;
+      color: #6A6560;
+      z-index: 1;
+    }
+
+    .consent-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+      z-index: 1;
+    }
+
+    .consent-chip {
+      padding: 6px 14px;
+      border: 1px solid rgba(245, 240, 232, 0.15);
+      border-radius: 20px;
+      font-size: 11px;
+      color: #9A9490;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .consent-chip span {
+      color: var(--accent3);
+    }
+
+    /* ============ SCREEN 2: Baseline Assessment ============ */
+    .screen-baseline {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-header {
+      padding: 52px 24px 16px;
+      background: var(--bg);
+    }
+
+    .back-btn {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .step-indicator {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .step-dot {
+      height: 4px;
+      border-radius: 2px;
+      flex: 1;
+      background: var(--border);
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+    }
+
+    .step-dot.done {
+      background: var(--accent2);
+    }
+
+    .screen-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .screen-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px 24px;
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .q-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-option {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-option.selected {
+      border-color: var(--accent);
+      background: rgba(212, 98, 42, 0.06);
+    }
+
+    .q-option .opt-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .q-option.selected .opt-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .slider-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .slider-fill {
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sweet), var(--accent));
+      border-radius: 3px;
+    }
+
+    .slider-thumb {
+      width: 18px;
+      height: 18px;
+      background: white;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      right: 0;
+      top: -6px;
+      box-shadow: 0 2px 8px rgba(212, 98, 42, 0.3);
+    }
+
+    .slider-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 28px;
+    }
+
+    .bottom-btn {
+      margin: 0 24px 24px;
+      padding: 15px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      width: calc(100% - 48px);
+      cursor: pointer;
+    }
+
+    /* ============ SCREEN 3: Goal Setup ============ */
+    .screen-goal {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .goal-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .goal-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .goal-card.selected {
+      border-color: var(--accent2);
+      background: rgba(59, 110, 92, 0.06);
+    }
+
+    .goal-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .goal-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .goal-card.selected .goal-name {
+      color: var(--accent2);
+    }
+
+    .intensity-section {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .intensity-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .intensity-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .intensity-fill {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+      border-radius: 4px;
+    }
+
+    .intensity-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* ============ SCREEN 4: Home Dashboard ============ */
+    .screen-dashboard {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .dash-header {
+      padding: 52px 24px 16px;
+      background: var(--bg);
+    }
+
+    .dash-greeting {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .dash-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .device-status {
+      margin-top: 12px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+    }
+
+    .device-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .device-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4CAF50;
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+
+    .device-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .device-bat {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dash-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px 80px;
+    }
+
+    /* Today's targets */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      margin-top: 16px;
+    }
+
+    .target-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .target-card {
+      flex: 1;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .target-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .target-type {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .target-type.sweet {
+      color: var(--sweet);
+    }
+
+    .target-type.salt {
+      color: var(--salt);
+    }
+
+    .target-icon {
+      font-size: 16px;
+    }
+
+    .ring-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
+    }
+
+    .ring-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 5;
+    }
+
+    /* rotate arc to start from top: dashoffset shifts starting point */
+    /* sweet: 48% of 125.6 = 60.3 filled → dashoffset = 125.6 - 60.3 = 65.3; start from top = add quarter-circle offset via transform */
+    .ring-fill-sweet {
+      fill: none;
+      stroke: var(--sweet);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 125.6;
+      stroke-dashoffset: 65;
+      transform-origin: 32px 32px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-fill-salt {
+      fill: none;
+      stroke: var(--salt);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 125.6;
+      stroke-dashoffset: 38;
+      transform-origin: 32px 32px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-text-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    .ring-sub {
+      font-size: 9px;
+      fill: var(--text-muted);
+    }
+
+    .target-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Coach message card */
+    .coach-card {
+      background: linear-gradient(135deg, #1A1714 0%, #2C2825 100%);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coach-glow {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 98, 42, 0.3) 0%, transparent 70%);
+      right: -20px;
+      top: -20px;
+    }
+
+    .coach-label {
+      font-size: 10px;
+      color: var(--accent3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .coach-msg {
+      font-size: 12px;
+      color: #F5F0E8;
+      line-height: 1.5;
+      max-width: 220px;
+    }
+
+    .coach-action {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Meal check-in */
+    .meal-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meal-card {
+      flex: 1;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .meal-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meal-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .meal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .meal-badge.done {
+      background: rgba(59, 110, 92, 0.12);
+      color: var(--accent2);
+    }
+
+    .meal-badge.pending {
+      background: rgba(196, 162, 74, 0.12);
+      color: var(--accent3);
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-bottom: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+    }
+
+    .goal-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .goal-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+    }
+
+    .onb-icon svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .meal-emoji {
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meal-emoji svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .streak-icon {
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .streak-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--accent);
+    }
+
+    .adapt-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .adapt-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent3);
+    }
+
+    .wt-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    .target-icon {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .target-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    .coach-label svg {
+      width: 13px;
+      height: 13px;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .mode-btn svg {
+      width: 13px;
+      height: 13px;
+      vertical-align: middle;
+    }
+
+    .mode-chip svg {
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+    }
+
+    .consent-chip svg {
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .trend-title svg {
+      width: 13px;
+      height: 13px;
+      vertical-align: middle;
+      margin-right: 3px;
+    }
+
+    .wt-check svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .bottom-btn svg {
+      width: 14px;
+      height: 14px;
+      vertical-align: middle;
+    }
+
+    .meal-badge svg {
+      width: 11px;
+      height: 11px;
+      vertical-align: middle;
+    }
+
+    .nav-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--accent);
+    }
+
+    .nav-active-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: -2px;
+    }
+
+    /* ============ SCREEN 5: Spoon Usage Data ============ */
+    .screen-spoon {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .usage-big-card {
+      background: linear-gradient(160deg, #2C2825 0%, #1A1714 100%);
+      margin: 0 16px 12px;
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .usage-bg-circle {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(90, 143, 168, 0.2) 0%, transparent 70%);
+      right: -20px;
+      bottom: -20px;
+    }
+
+    .usage-today-label {
+      font-size: 10px;
+      color: #9A9490;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .usage-big-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 42px;
+      color: #F5F0E8;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .usage-unit {
+      font-size: 13px;
+      color: #9A9490;
+    }
+
+    .usage-mode-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .mode-chip {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mode-chip.sweet {
+      background: rgba(232, 133, 90, 0.2);
+      color: var(--sweet);
+    }
+
+    .mode-chip.salt {
+      background: rgba(90, 143, 168, 0.2);
+      color: var(--salt);
+    }
+
+    .intensity-history {
+      background: var(--card);
+      margin: 0 16px 10px;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .intensity-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 60px;
+      margin-top: 10px;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .bar.sweet {
+      background: var(--sweet);
+    }
+
+    .bar.salt {
+      background: var(--salt);
+    }
+
+    .bar-day {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .streak-card {
+      background: var(--card);
+      margin: 0 16px 10px;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .streak-icon {
+      font-size: 26px;
+    }
+
+    .streak-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--accent3);
+      line-height: 1;
+    }
+
+    .streak-text {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .streak-days {
+      display: flex;
+      gap: 3px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .streak-day {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .streak-day.done {
+      background: var(--accent3);
+      color: white;
+    }
+
+    .streak-day.today {
+      background: var(--accent);
+      color: white;
+    }
+
+    .streak-day.empty {
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    /* ============ SCREEN 6: Progress Trends ============ */
+    .screen-trends {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .period-tabs {
+      display: flex;
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+
+    .period-tab {
+      flex: 1;
+      text-align: center;
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .period-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+
+    .trend-line-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .trend-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .trend-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .trend-change {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .trend-change.down {
+      background: rgba(59, 110, 92, 0.1);
+      color: var(--accent2);
+    }
+
+    .chart-area {
+      height: 72px;
+      position: relative;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-x-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .chart-xl {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .behavior-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .behavior-item {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .behavior-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .behavior-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .behavior-val {
+      font-size: 11px;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    .behavior-bar-track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .behavior-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+    }
+
+    /* ============ SCREEN 7: Plan & Optimization ============ */
+    .screen-plan {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .plan-status-card {
+      background: linear-gradient(135deg, var(--accent2) 0%, #2A5544 100%);
+      margin: 0 16px 12px;
+      border-radius: 16px;
+      padding: 16px;
+      color: white;
+    }
+
+    .plan-status-label {
+      font-size: 10px;
+      opacity: 0.7;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .plan-status-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .plan-progress-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .plan-progress-fill {
+      width: 68%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 3px;
+    }
+
+    .plan-progress-label {
+      font-size: 10px;
+      opacity: 0.7;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .week-targets {
+      background: var(--card);
+      margin: 0 16px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .week-target-item {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .week-target-item:last-child {
+      border-bottom: none;
+    }
+
+    .wt-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .wt-icon.green {
+      background: rgba(59, 110, 92, 0.1);
+    }
+
+    .wt-icon.orange {
+      background: rgba(212, 98, 42, 0.1);
+    }
+
+    .wt-icon.yellow {
+      background: rgba(196, 162, 74, 0.1);
+    }
+
+    .wt-body {
+      flex: 1;
+    }
+
+    .wt-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .wt-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .wt-check {
+      font-size: 16px;
+    }
+
+    .adapt-card {
+      background: rgba(212, 98, 42, 0.06);
+      margin: 0 16px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(212, 98, 42, 0.15);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .adapt-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .adapt-text {
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .adapt-bold {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Connector arrows between screens */
+    .arrow-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+    }
+
+    .arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #AAAAAA;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .arrow-line {
+      width: 40px;
+      height: 1px;
+      background: #CCCCCC;
+      position: relative;
+    }
+
+    .arrow-line::after {
+      content: '▶';
+      position: absolute;
+      right: -6px;
+      top: -5px;
+      font-size: 8px;
+      color: #AAAAAA;
+    }
+
+    /* Section dividers */
+    .section-divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: #DDDDDD;
+    }
+
+    .divider-text {
+      color: #AAAAAA;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Wearable Data screen note */
+    .wearable-float {
+      position: absolute;
+      top: 20px;
+      right: 0;
+      width: 200px;
+      background: #252220;
+      border-radius: 14px 0 0 14px;
+      padding: 14px 16px;
+      border: 1px solid #3A3530;
+      border-right: none;
+    }
+
+    .wf-label {
+      font-size: 9px;
+      color: #6A6560;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .wf-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wf-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .wf-text {
+      font-size: 11px;
+      color: #9A9490;
+    }
+
+    /* Meal Check-in Screen */
+    .screen-meal {
+      background: var(--bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .meal-header-card {
+      margin: 0 16px 10px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .meal-emoji {
+      font-size: 32px;
+    }
+
+    .meal-hname {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .meal-htime {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .checkin-section {
+      background: var(--card);
+      margin: 0 16px 10px;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .checkin-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .checkin-options {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .checkin-opt {
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .checkin-opt.selected {
+      border-color: var(--sweet);
+      color: var(--sweet);
+      background: rgba(232, 133, 90, 0.06);
+    }
+
+    .spoon-mode-selector {
+      background: var(--card);
+      margin: 0 16px 10px;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-toggle {
+      display: flex;
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      text-align: center;
+      padding: 7px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active-sweet {
+      background: var(--sweet);
+      color: white;
+    }
+
+    .mode-btn.active-salt {
+      background: var(--salt);
+      color: white;
+    }
+
+    .intensity-slider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .int-track {
+      flex: 1;
+      height: 8px;
+      background: linear-gradient(90deg, rgba(232, 133, 90, 0.1), var(--sweet));
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .int-thumb {
+      width: 20px;
+      height: 20px;
+      background: white;
+      border: 2px solid var(--sweet);
+      border-radius: 50%;
+      position: absolute;
+      left: 55%;
+      top: -6px;
+      box-shadow: 0 2px 8px rgba(232, 133, 90, 0.4);
+    }
+
+    .int-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .int-lbl {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .int-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--sweet);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .screens-row {
+        gap: 16px;
+      }
+
+      .phone {
+        width: 280px;
+      }
+
+      .phone-screen {
+        height: 560px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <body>
+
+    <div class="canvas">
+      <div class="canvas-title">TasteTune Spoon — App UX/UI Flow</div>
+
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- SECTION 01: ONBOARDING FLOW                    -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <div class="section-heading">
+        <div class="sh-number">Section 01</div>
+        <div class="sh-title">Onboarding Flow</div>
+        <div class="sh-desc">First-time setup — consent, behavioral baseline, and goal configuration</div>
+      </div>
+      <div class="screens-row">
+
+        <!-- Screen 1 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">1</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-onboarding">
+                <div class="onb-bg"></div>
+                <div class="onb-bg2"></div>
+                <div class="onb-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                    style="display:inline-block;width:2.5rem;height:2.5rem;stroke:currentColor">
+                    <path
+                      d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                    <path d="M17 2v6l-2 2v12" />
+                  </svg></div>
+                <div class="onb-title">TasteTune<br>Spoon</div>
+                <div class="onb-sub">ระบบช่วยปรับพฤติกรรม<br>การกิน เพื่อสุขภาพที่ดีขึ้น</div>
+                <div class="consent-chips">
+                  <div class="consent-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                      <rect x="3" y="11" width="18" height="11" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg> ข้อมูลปลอดภัย</div>
+                  <div class="consent-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                      <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5" />
+                    </svg> Bluetooth</div>
+                  <div class="consent-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                      <rect x="7" y="6" width="10" height="12" rx="2" />
+                      <path d="M9 6V4h6v2" />
+                      <path d="M9 18v2h6v-2" />
+                      <line x1="12" y1="10" x2="12" y2="12" />
+                      <line x1="12" y1="12" x2="14" y2="12" />
+                    </svg> Wearable opt-in</div>
+                </div>
+                <button class="onb-btn">เริ่มต้นใช้งาน</button>
+                <div class="onb-link">มีบัญชีแล้ว? เข้าสู่ระบบ</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Onboarding &amp; Consent</div>
+            <div class="phone-info-desc">Welcome screen with data privacy consent. User agrees to Bluetooth pairing and
+              optionally connects a wearable device.</div>
+          </div>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">2</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-baseline">
+                <div class="screen-header">
+                  <div class="back-btn">← ย้อนกลับ</div>
+                  <div class="step-indicator">
+                    <div class="step-dot done"></div>
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                  </div>
+                  <div class="screen-title">ประเมิน<br>พฤติกรรมเริ่มต้น</div>
+                  <div class="screen-sub">ช่วยให้เราวางแผนที่เหมาะกับคุณ</div>
+                </div>
+                <div class="screen-body">
+                  <div class="question-card">
+                    <div class="q-label">พฤติกรรมการกินรสเค็ม</div>
+                    <div class="q-text">คุณเติมซอสหรือเครื่องปรุงเพิ่มบ่อยแค่ไหน?</div>
+                    <div class="q-options">
+                      <div class="q-option">
+                        <div class="opt-dot"></div>แทบทุกมื้อ
+                      </div>
+                      <div class="q-option selected">
+                        <div class="opt-dot"></div>3–5 มื้อต่อสัปดาห์
+                      </div>
+                      <div class="q-option">
+                        <div class="opt-dot"></div>นานๆ ครั้ง
+                      </div>
+                    </div>
+                  </div>
+                  <div class="question-card">
+                    <div class="q-label">เครื่องดื่มหวาน</div>
+                    <div class="q-text">ความถี่การดื่มเครื่องดื่มที่มีน้ำตาล</div>
+                    <div class="slider-row">
+                      <div class="slider-label">น้อย</div>
+                      <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-thumb"></div>
+                      </div>
+                      <div class="slider-label">มาก</div>
+                    </div>
+                    <div style="text-align:center;font-size:11px;color:var(--accent);margin-top:6px;font-weight:600">3–4
+                      ครั้ง/สัปดาห์</div>
+                  </div>
+                  <div class="question-card">
+                    <div class="q-label">สุขภาพทั่วไป</div>
+                    <div class="q-text">มีโรคประจำตัวที่ต้องดูแลไหม?</div>
+                    <div class="q-options">
+                      <div class="q-option">
+                        <div class="opt-dot"></div>ความดันโลหิตสูง
+                      </div>
+                      <div class="q-option">
+                        <div class="opt-dot"></div>เบาหวาน
+                      </div>
+                      <div class="q-option selected">
+                        <div class="opt-dot"></div>ไม่มี / ป้องกันไว้ก่อน
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="bottom-btn">ถัดไป →</button>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Baseline Assessment</div>
+            <div class="phone-info-desc">Captures eating habits — condiment use frequency, sweet drink intake, and
+              existing health conditions to build a personalized baseline.</div>
+          </div>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">3</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-goal">
+                <div class="screen-header">
+                  <div class="back-btn">← ย้อนกลับ</div>
+                  <div class="step-indicator">
+                    <div class="step-dot done"></div>
+                    <div class="step-dot done"></div>
+                    <div class="step-dot active"></div>
+                  </div>
+                  <div class="screen-title">ตั้งเป้าหมาย<br>สุขภาพของคุณ</div>
+                  <div class="screen-sub">เลือกสิ่งที่ต้องการปรับปรุง</div>
+                </div>
+                <div class="screen-body">
+                  <div class="goal-cards">
+                    <div class="goal-card selected">
+                      <div class="goal-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                          style="display:inline-block;width:1.5em;height:1.5em">
+                          <path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" />
+                          <line x1="9" y1="13" x2="15" y2="13" stroke-width="1.5" />
+                        </svg></div>
+                      <div class="goal-name">ลดการบริโภคเค็ม</div>
+                    </div>
+                    <div class="goal-card selected">
+                      <div class="goal-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                          style="display:inline-block;width:1.5em;height:1.5em">
+                          <path d="M12 2C8 7 5 11 5 14a7 7 0 0 0 14 0c0-3-3-7-7-12z" />
+                        </svg></div>
+                      <div class="goal-name">ลดการบริโภคหวาน</div>
+                    </div>
+                    <div class="goal-card">
+                      <div class="goal-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                          style="display:inline-block;width:1.5em;height:1.5em">
+                          <path d="M12 3v1" />
+                          <line x1="5" y1="21" x2="19" y2="21" />
+                          <path d="M6 8l6-5 6 5" />
+                          <path d="M6 8v11" />
+                          <path d="M18 8v11" />
+                          <path d="M6 14l-2 7h4l-2-7z" />
+                          <path d="M18 14l-2 7h4l-2-7z" />
+                        </svg></div>
+                      <div class="goal-name">ควบคุมรูปร่าง</div>
+                    </div>
+                    <div class="goal-card">
+                      <div class="goal-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                          style="display:inline-block;width:1.5em;height:1.5em">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg></div>
+                      <div class="goal-name">ป้องกัน NCDs</div>
+                    </div>
+                  </div>
+                  <div class="intensity-section">
+                    <div class="intensity-label">ระดับความเข้มข้นของแผน</div>
+                    <div class="intensity-track">
+                      <div class="intensity-fill"></div>
+                    </div>
+                    <div class="intensity-labels">
+                      <span>ค่อยเป็นค่อยไป</span>
+                      <span>ปานกลาง ✓</span>
+                      <span>เข้มข้น</span>
+                    </div>
+                  </div>
+                  <div class="question-card" style="margin-bottom:0">
+                    <div class="q-label">เชื่อมต่อ Wearable (ไม่บังคับ)</div>
+                    <div style="display:flex;align-items:center;justify-content:space-between">
+                      <div style="font-size:12px;color:var(--text)">ใช้ข้อมูลการนอนและกิจกรรม</div>
+                      <div
+                        style="width:36px;height:20px;background:var(--accent2);border-radius:10px;position:relative">
+                        <div
+                          style="width:16px;height:16px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;">
+                        </div>
+                      </div>
+                    </div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">
+                      เพื่อปรับแผนตามความพร้อมของร่างกาย</div>
+                  </div>
+                </div>
+                <button class="bottom-btn" style="background:var(--accent2)">สร้างแผนของฉัน <svg
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                    style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Goal Setup</div>
+            <div class="phone-info-desc">User selects health goals (reduce salt/sweet, body control, NCD prevention),
+              sets plan intensity, and optionally links a wearable for contextual adaptation.</div>
+          </div>
+        </div>
+
+      </div><!-- end screens-row 1 -->
+
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- SECTION 02: MAIN APP SCREENS                   -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <div class="section-heading">
+        <div class="sh-number">Section 02</div>
+        <div class="sh-title">Main App Screens</div>
+        <div class="sh-desc">Core daily experience — dashboard overview, meal logging, and spoon usage tracking</div>
+      </div>
+      <div class="screens-row">
+
+        <!-- Screen 4 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">4</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-dashboard">
+                <div class="dash-header">
+                  <div class="dash-greeting">สวัสดีตอนเย็น, พิม</div>
+                  <div class="dash-name">วันนี้เป็นอย่างไรบ้าง?</div>
+                  <div class="device-status">
+                    <div class="device-left">
+                      <div class="device-dot"></div>
+                      <div>
+                        <div class="device-name">TasteTune Spoon</div>
+                        <div class="device-bat">เชื่อมต่อแล้ว · 78%</div>
+                      </div>
+                    </div>
+                    <div style="font-size:11px;color:var(--accent2);font-weight:500">พร้อมใช้งาน ✓</div>
+                  </div>
+                </div>
+                <div class="dash-body">
+                  <div class="coach-card">
+                    <div class="coach-glow"></div>
+                    <div class="coach-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                      </svg> Coach Message</div>
+                    <div class="coach-msg">เย็นนี้ลองใช้ช้อนในโหมดเค็มระดับ 2 นะคะ คุณทำได้ดีมากในมื้อกลางวัน!</div>
+                    <div class="coach-action">ดูคำแนะนำทั้งหมด →</div>
+                  </div>
+                  <div class="section-label">เป้าหมายวันนี้</div>
+                  <div class="target-row">
+                    <div class="target-card">
+                      <div class="target-header">
+                        <div class="target-type sweet">หวาน</div>
+                        <div class="target-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <path d="M12 2C8 7 5 11 5 14a7 7 0 0 0 14 0c0-3-3-7-7-12z" />
+                          </svg></div>
+                      </div>
+                      <div class="ring-container">
+                        <svg class="ring-svg" width="64" height="64" viewBox="0 0 64 64">
+                          <circle class="ring-track" cx="32" cy="32" r="20" />
+                          <circle class="ring-fill-sweet" cx="32" cy="32" r="20" />
+                        </svg>
+                        <div class="ring-text-overlay">48%</div>
+                      </div>
+                      <div class="target-desc">เครื่องดื่มหวาน<br>1/2 เป้าหมาย</div>
+                    </div>
+                    <div class="target-card">
+                      <div class="target-header">
+                        <div class="target-type salt">เค็ม</div>
+                        <div class="target-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" />
+                            <line x1="9" y1="13" x2="15" y2="13" />
+                          </svg></div>
+                      </div>
+                      <div class="ring-container">
+                        <svg class="ring-svg" width="64" height="64" viewBox="0 0 64 64">
+                          <circle class="ring-track" cx="32" cy="32" r="20" />
+                          <circle class="ring-fill-salt" cx="32" cy="32" r="20" />
+                        </svg>
+                        <div class="ring-text-overlay">70%</div>
+                      </div>
+                      <div class="target-desc">ไม่เติมซอสเพิ่ม<br>2/3 มื้อ</div>
+                    </div>
+                  </div>
+                  <div class="section-label">มื้ออาหารวันนี้</div>
+                  <div class="meal-row">
+                    <div class="meal-card">
+                      <div class="meal-time">08:30</div>
+                      <div class="meal-name">เช้า</div>
+                      <div class="meal-badge done">✓ บันทึกแล้ว</div>
+                    </div>
+                    <div class="meal-card">
+                      <div class="meal-time">12:15</div>
+                      <div class="meal-name">กลางวัน</div>
+                      <div class="meal-badge done">✓ บันทึกแล้ว</div>
+                    </div>
+                    <div class="meal-card">
+                      <div class="meal-time">18:00</div>
+                      <div class="meal-name">เย็น</div>
+                      <div class="meal-badge pending"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg> รอบันทึก</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bottom-nav">
+                  <div class="nav-item active">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg></div>
+                    <div class="nav-label" style="color:var(--accent)">หน้าแรก</div>
+                    <div class="nav-active-dot"></div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path
+                          d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                        <path d="M17 2v6l-2 2v12" />
+                      </svg></div>
+                    <div class="nav-label">ช้อน</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                      </svg></div>
+                    <div class="nav-label">แนวโน้ม</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg></div>
+                    <div class="nav-label">แผน</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Home Dashboard</div>
+            <div class="phone-info-desc">Central hub showing device connection status, today's behavioral targets
+              (sweet/salt rings), a personalized coach message, and meal check-in summary.</div>
+          </div>
+        </div>
+
+        <!-- Screen 5 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">5</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-meal">
+                <div class="screen-header">
+                  <div class="back-btn">← กลับ</div>
+                  <div class="screen-title">บันทึกมื้อเย็น</div>
+                  <div class="screen-sub">กรอกข้อมูลเพื่อติดตามพฤติกรรม</div>
+                </div>
+                <div class="meal-header-card">
+                  <div class="meal-emoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                      <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                    </svg></div>
+                  <div>
+                    <div class="meal-hname">มื้อเย็น — 18:30 น.</div>
+                    <div class="meal-htime">วันพฤหัสบดี 27 ก.พ.</div>
+                  </div>
+                </div>
+                <div class="checkin-section">
+                  <div class="checkin-label">เติมเครื่องปรุงเพิ่มไหม?</div>
+                  <div class="checkin-options">
+                    <div class="checkin-opt selected">ไม่เติมเลย ✓</div>
+                    <div class="checkin-opt">เติมนิดหน่อย</div>
+                    <div class="checkin-opt">เติมมาก</div>
+                  </div>
+                </div>
+                <div class="spoon-mode-selector">
+                  <div class="checkin-label">โหมดช้อนที่ใช้</div>
+                  <div class="mode-toggle">
+                    <div class="mode-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                        <path d="M12 2C8 7 5 11 5 14a7 7 0 0 0 14 0c0-3-3-7-7-12z" />
+                      </svg> หวาน</div>
+                    <div class="mode-btn active-salt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                        <path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" />
+                        <line x1="9" y1="13" x2="15" y2="13" />
+                      </svg> เค็ม</div>
+                  </div>
+                  <div class="intensity-slider">
+                    <div style="font-size:11px;color:var(--text-muted)">ระดับ</div>
+                    <div class="int-track">
+                      <div class="int-thumb"></div>
+                    </div>
+                    <div class="int-val">3</div>
+                  </div>
+                  <div class="int-labels">
+                    <span class="int-lbl">1 (น้อย)</span>
+                    <span class="int-lbl">5 (มาก)</span>
+                  </div>
+                </div>
+                <div class="checkin-section" style="margin:0 16px 10px">
+                  <div class="checkin-label">เครื่องดื่มหวานวันนี้?</div>
+                  <div class="checkin-options">
+                    <div class="checkin-opt selected">ไม่ดื่ม ✓</div>
+                    <div class="checkin-opt">1 แก้ว</div>
+                    <div class="checkin-opt">2+ แก้ว</div>
+                  </div>
+                </div>
+                <button class="bottom-btn">บันทึกมื้ออาหาร ✓</button>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Meal Check-in</div>
+            <div class="phone-info-desc">User logs each meal — reporting condiment use, spoon mode used (sweet/salt),
+              intensity level selected, and sweet drink consumption for the day.</div>
+          </div>
+        </div>
+
+        <!-- Screen 6 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">6</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-spoon">
+                <div class="screen-header" style="padding-bottom:8px">
+                  <div class="screen-title">ข้อมูลการใช้ช้อน</div>
+                  <div class="screen-sub">Spoon Usage Data</div>
+                </div>
+                <div style="overflow-y:auto;flex:1;padding-bottom:80px">
+                  <div class="usage-big-card">
+                    <div class="usage-bg-circle"></div>
+                    <div class="usage-today-label">วันนี้</div>
+                    <div class="usage-big-num">2<span style="font-size:20px;color:#9A9490"> ครั้ง</span></div>
+                    <div class="usage-unit">เฉลี่ย 14 นาที/ครั้ง</div>
+                    <div class="usage-mode-row">
+                      <div class="mode-chip sweet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path d="M12 2C8 7 5 11 5 14a7 7 0 0 0 14 0c0-3-3-7-7-12z" />
+                        </svg> หวาน 30%</div>
+                      <div class="mode-chip salt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" />
+                          <line x1="9" y1="13" x2="15" y2="13" />
+                        </svg> เค็ม 70%</div>
+                    </div>
+                  </div>
+                  <div class="intensity-history">
+                    <div style="font-size:12px;font-weight:600;color:var(--text)">ระดับความเข้มรายวัน</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:2px">แนวโน้มลดลง ↓ ดีมาก!</div>
+                    <div class="intensity-bars">
+                      <div class="bar-group">
+                        <div class="bar sweet" style="height:40px"></div>
+                        <div class="bar-day">จ</div>
+                      </div>
+                      <div class="bar-group">
+                        <div class="bar salt" style="height:50px"></div>
+                        <div class="bar-day">อ</div>
+                      </div>
+                      <div class="bar-group">
+                        <div class="bar sweet" style="height:35px"></div>
+                        <div class="bar-day">พ</div>
+                      </div>
+                      <div class="bar-group">
+                        <div class="bar salt" style="height:45px"></div>
+                        <div class="bar-day">พฤ</div>
+                      </div>
+                      <div class="bar-group">
+                        <div class="bar sweet" style="height:28px"></div>
+                        <div class="bar-day">ศ</div>
+                      </div>
+                      <div class="bar-group">
+                        <div class="bar salt" style="height:20px"></div>
+                        <div class="bar-day">ส</div>
+                      </div>
+                      <div class="bar-group">
+                        <div class="bar sweet" style="height:15px;background:var(--accent2)"></div>
+                        <div class="bar-day" style="color:var(--accent)">อา</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="streak-card">
+                    <div class="streak-left">
+                      <div class="streak-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path
+                            d="M8.5 14.5A2.5 2.5 0 0 0 11 17c.667 0 1.333-.333 2-1 1-1.5 1-3 .5-5.5-.5 1-1 2-2 2.5C10 14 8.5 13 8.5 11c0-.5.5-1.5 1-2.5C7.5 10 6 12 6 14a6 6 0 0 0 6 6 6 6 0 0 0 6-6c0-4-3-8-5-10-1 3-2.5 5.5-4.5 7z" />
+                        </svg></div>
+                      <div>
+                        <div class="streak-num">5</div>
+                        <div class="streak-text">วันต่อเนื่อง</div>
+                      </div>
+                    </div>
+                    <div class="streak-days">
+                      <div class="streak-day done">จ</div>
+                      <div class="streak-day done">อ</div>
+                      <div class="streak-day done">พ</div>
+                      <div class="streak-day done">พฤ</div>
+                      <div class="streak-day done">ศ</div>
+                      <div class="streak-day empty">ส</div>
+                      <div class="streak-day today">อา</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bottom-nav">
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg></div>
+                    <div class="nav-label">หน้าแรก</div>
+                  </div>
+                  <div class="nav-item active">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path
+                          d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                        <path d="M17 2v6l-2 2v12" />
+                      </svg></div>
+                    <div class="nav-label" style="color:var(--accent)">ช้อน</div>
+                    <div class="nav-active-dot"></div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                      </svg></div>
+                    <div class="nav-label">แนวโน้ม</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg></div>
+                    <div class="nav-label">แผน</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Spoon Usage Data</div>
+            <div class="phone-info-desc">Auto-synced Bluetooth data showing session count, session duration, sweet/salt
+              mode split, daily intensity bar chart, and usage streak tracker.</div>
+          </div>
+        </div>
+
+      </div><!-- end screens-row 2 -->
+
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- SECTION 03: ANALYTICS & PLANNING               -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <div class="section-heading">
+        <div class="sh-number">Section 03</div>
+        <div class="sh-title">Analytics &amp; Planning</div>
+        <div class="sh-desc">Long-term behavior tracking, adaptive plan management, and AI-powered coaching</div>
+      </div>
+      <div class="screens-row">
+
+        <!-- Screen 7 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">7</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-trends">
+                <div class="screen-header" style="padding-bottom:8px">
+                  <div class="screen-title">แนวโน้มความก้าวหน้า</div>
+                  <div class="screen-sub">Progress Trends</div>
+                </div>
+                <div style="overflow-y:auto;flex:1;padding:0 16px 80px">
+                  <div class="period-tabs">
+                    <div class="period-tab">1 สัปดาห์</div>
+                    <div class="period-tab active">1 เดือน</div>
+                    <div class="period-tab">3 เดือน</div>
+                  </div>
+                  <div class="trend-line-card">
+                    <div class="trend-header">
+                      <div>
+                        <div class="trend-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" />
+                            <line x1="9" y1="13" x2="15" y2="13" />
+                          </svg> พฤติกรรมเติมซอส</div>
+                        <div style="font-size:10px;color:var(--text-muted);margin-top:2px">ครั้ง/สัปดาห์</div>
+                      </div>
+                      <div class="trend-change down">↓ 60%</div>
+                    </div>
+                    <div class="chart-area">
+                      <svg class="chart-svg" viewBox="0 0 280 72" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="saltGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#5A8FA8" stop-opacity="0.3" />
+                            <stop offset="100%" stop-color="#5A8FA8" stop-opacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M0,10 C20,12 40,18 70,20 C100,22 110,35 140,40 C170,45 200,55 230,58 C260,61 270,62 280,60"
+                          stroke="#5A8FA8" stroke-width="2" fill="none" />
+                        <path
+                          d="M0,10 C20,12 40,18 70,20 C100,22 110,35 140,40 C170,45 200,55 230,58 C260,61 270,62 280,60 L280,72 L0,72 Z"
+                          fill="url(#saltGrad)" />
+                        <circle cx="280" cy="60" r="4" fill="#5A8FA8" />
+                      </svg>
+                    </div>
+                    <div class="chart-x-labels">
+                      <span class="chart-xl">ส.ค.</span><span class="chart-xl">ก.ย.</span><span
+                        class="chart-xl">ต.ค.</span>
+                      <span class="chart-xl">พ.ย.</span><span class="chart-xl">ธ.ค.</span><span
+                        class="chart-xl">ม.ค.</span><span class="chart-xl">ก.พ.</span>
+                    </div>
+                  </div>
+                  <div class="trend-line-card">
+                    <div class="trend-header">
+                      <div>
+                        <div class="trend-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <path d="M12 2C8 7 5 11 5 14a7 7 0 0 0 14 0c0-3-3-7-7-12z" />
+                          </svg> เครื่องดื่มหวาน</div>
+                        <div style="font-size:10px;color:var(--text-muted);margin-top:2px">ครั้ง/สัปดาห์</div>
+                      </div>
+                      <div class="trend-change down">↓ 75%</div>
+                    </div>
+                    <div class="chart-area">
+                      <svg class="chart-svg" viewBox="0 0 280 72" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="sweetGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#E8855A" stop-opacity="0.3" />
+                            <stop offset="100%" stop-color="#E8855A" stop-opacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M0,5 C30,8 50,15 80,22 C110,29 120,38 150,44 C180,50 210,56 240,60 C260,62 270,63 280,64"
+                          stroke="#E8855A" stroke-width="2" fill="none" />
+                        <path
+                          d="M0,5 C30,8 50,15 80,22 C110,29 120,38 150,44 C180,50 210,56 240,60 C260,62 270,63 280,64 L280,72 L0,72 Z"
+                          fill="url(#sweetGrad)" />
+                        <circle cx="280" cy="64" r="4" fill="#E8855A" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div style="margin-bottom:8px;font-size:11px;font-weight:600;color:var(--text)">การลดพึ่งพาช้อน</div>
+                  <div class="behavior-list">
+                    <div class="behavior-item">
+                      <div class="behavior-top">
+                        <div class="behavior-name">ระดับความเข้มเฉลี่ย</div>
+                        <div class="behavior-val">4 → 2 ✓</div>
+                      </div>
+                      <div class="behavior-bar-track">
+                        <div class="behavior-bar-fill" style="width:40%"></div>
+                      </div>
+                    </div>
+                    <div class="behavior-item">
+                      <div class="behavior-top">
+                        <div class="behavior-name">ความสม่ำเสมอการใช้งาน</div>
+                        <div class="behavior-val">5 วัน/สัปดาห์</div>
+                      </div>
+                      <div class="behavior-bar-track">
+                        <div class="behavior-bar-fill" style="width:71%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bottom-nav">
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg></div>
+                    <div class="nav-label">หน้าแรก</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path
+                          d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                        <path d="M17 2v6l-2 2v12" />
+                      </svg></div>
+                    <div class="nav-label">ช้อน</div>
+                  </div>
+                  <div class="nav-item active">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                      </svg></div>
+                    <div class="nav-label" style="color:var(--accent)">แนวโน้ม</div>
+                    <div class="nav-active-dot"></div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg></div>
+                    <div class="nav-label">แผน</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Progress Trends</div>
+            <div class="phone-info-desc">Visual trend charts (1 week / 1 month / 3 months) showing reduction in sauce
+              use, sweet drink frequency, and spoon intensity dependency over time.</div>
+          </div>
+        </div>
+
+        <!-- Screen 8 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">8</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-plan">
+                <div class="screen-header" style="padding-bottom:8px">
+                  <div class="screen-title">แผน &amp; การปรับแผน</div>
+                  <div class="screen-sub">Plan &amp; Optimization</div>
+                </div>
+                <div style="overflow-y:auto;flex:1;padding-bottom:80px">
+                  <div class="plan-status-card">
+                    <div class="plan-status-label">แผนปัจจุบัน</div>
+                    <div class="plan-status-name">ลดหวาน–เค็ม<br>ระดับปานกลาง</div>
+                    <div class="plan-progress-track">
+                      <div class="plan-progress-fill"></div>
+                    </div>
+                    <div class="plan-progress-label">
+                      <span>สัปดาห์ที่ 3/4</span>
+                      <span>68% สำเร็จ</span>
+                    </div>
+                  </div>
+                  <div style="padding:0 16px;margin-bottom:10px;font-size:11px;font-weight:600;color:var(--text)">
+                    เป้าหมายสัปดาห์นี้</div>
+                  <div class="week-targets">
+                    <div class="week-target-item">
+                      <div class="wt-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path
+                            d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                          <path d="M17 2v6l-2 2v12" />
+                        </svg></div>
+                      <div class="wt-body">
+                        <div class="wt-name">ใช้ช้อนโหมดเค็มระดับ ≤ 2</div>
+                        <div class="wt-desc">5 มื้อ/สัปดาห์</div>
+                      </div>
+                      <div class="wt-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                          <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg></div>
+                    </div>
+                    <div class="week-target-item">
+                      <div class="wt-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                        </svg></div>
+                      <div class="wt-body">
+                        <div class="wt-name">ไม่เติมซอสเพิ่ม</div>
+                        <div class="wt-desc">อย่างน้อย 4 มื้อ/สัปดาห์</div>
+                      </div>
+                      <div class="wt-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                          <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg></div>
+                    </div>
+                    <div class="week-target-item">
+                      <div class="wt-icon yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                          stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
+                          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
+                        </svg></div>
+                      <div class="wt-body">
+                        <div class="wt-name">เครื่องดื่มหวาน ≤ 1 ครั้ง</div>
+                        <div class="wt-desc">ต่อสัปดาห์</div>
+                      </div>
+                      <div class="wt-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg></div>
+                    </div>
+                  </div>
+                  <div class="adapt-card">
+                    <div class="adapt-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                      </svg></div>
+                    <div class="adapt-text">
+                      <span class="adapt-bold">ระบบปรับแผนอัตโนมัติ:</span> คุณทำได้ดีต่อเนื่อง 3 สัปดาห์
+                      แผนสัปดาห์หน้าจะเพิ่มระดับความท้าทายขึ้นเล็กน้อย
+                    </div>
+                  </div>
+                  <div style="padding:10px 16px 0">
+                    <div
+                      style="background:rgba(90,143,168,0.06);border-radius:12px;padding:12px;border:1px solid rgba(90,143,168,0.15)">
+                      <div
+                        style="font-size:10px;color:var(--salt);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                          <rect x="7" y="6" width="10" height="12" rx="2" />
+                          <path d="M9 6V4h6v2" />
+                          <path d="M9 18v2h6v-2" />
+                        </svg> ข้อมูล Wearable
+                      </div>
+                      <div style="font-size:11px;color:var(--text);line-height:1.5">คืนนี้คุณนอน 6.5 ชม.
+                        ระบบแนะนำให้รักษาระดับเดิมก่อน ไม่เพิ่มความยากเพื่อให้ร่างกายพัก</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bottom-nav">
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg></div>
+                    <div class="nav-label">หน้าแรก</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path
+                          d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                        <path d="M17 2v6l-2 2v12" />
+                      </svg></div>
+                    <div class="nav-label">ช้อน</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                      </svg></div>
+                    <div class="nav-label">แนวโน้ม</div>
+                  </div>
+                  <div class="nav-item active">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg></div>
+                    <div class="nav-label" style="color:var(--accent)">แผน</div>
+                    <div class="nav-active-dot"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Plan &amp; Optimization</div>
+            <div class="phone-info-desc">Displays the current behavior plan, weekly meal-level targets with progress,
+              and auto-adaptation notices — including wearable context (e.g. sleep quality).</div>
+          </div>
+        </div>
+
+        <!-- Screen 9 -->
+        <div class="phone-wrapper">
+          <div class="phone-badge">9</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div style="background:var(--bg);height:100%;display:flex;flex-direction:column;overflow:hidden;">
+                <div class="screen-header" style="padding-bottom:8px">
+                  <div class="screen-title">Coach Messages</div>
+                  <div class="screen-sub">คำแนะนำส่วนตัว</div>
+                </div>
+                <div style="overflow-y:auto;flex:1;padding:0 16px 80px">
+                  <div
+                    style="background:linear-gradient(135deg,#1A1714,#2C2825);border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden">
+                    <div
+                      style="position:absolute;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(196,162,74,0.25) 0%,transparent 70%);right:-10px;top:-10px">
+                    </div>
+                    <div
+                      style="font-size:10px;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg> คำแนะนำวันนี้
+                    </div>
+                    <div style="font-size:13px;color:#F5F0E8;line-height:1.6;margin-bottom:10px">คืนนี้ลองทาน
+                      "มื้อเย็นไร้ซอส" ดูนะคะ คุณเหลืออีก 1 ครั้งจะครบเป้าหมายสัปดาห์นี้แล้ว!</div>
+                    <div style="display:flex;gap:8px">
+                      <div
+                        style="flex:1;padding:8px;background:rgba(255,255,255,0.06);border-radius:10px;text-align:center;font-size:10px;color:#9A9490">
+                        รับทราบ ✓</div>
+                      <div
+                        style="flex:1;padding:8px;background:var(--accent);border-radius:10px;text-align:center;font-size:10px;color:white;font-weight:600">
+                        เริ่มเลย!</div>
+                    </div>
+                  </div>
+                  <div style="font-size:11px;font-weight:600;color:var(--text);margin-bottom:8px">ข้อความก่อนหน้า</div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <div style="background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--border)">
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                        <div style="font-size:10px;color:var(--accent2);font-weight:600"><svg
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <circle cx="12" cy="8" r="6" />
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                          </svg> ความก้าวหน้า</div>
+                        <div style="font-size:10px;color:var(--text-muted)">เมื่อวาน</div>
+                      </div>
+                      <div style="font-size:12px;color:var(--text);line-height:1.5">คุณลดระดับความเข้มช้อนได้จาก 4 เหลือ
+                        2 ใน 4 สัปดาห์ นั่นคือความก้าวหน้าที่ยอดเยี่ยมมาก!</div>
+                    </div>
+                    <div style="background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--border)">
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                        <div style="font-size:10px;color:var(--salt);font-weight:600"><svg
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <line x1="9" y1="18" x2="15" y2="18" />
+                            <line x1="10" y1="22" x2="14" y2="22" />
+                            <path
+                              d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                          </svg> เคล็ดลับ</div>
+                        <div style="font-size:10px;color:var(--text-muted)">2 วันที่แล้ว</div>
+                      </div>
+                      <div style="font-size:12px;color:var(--text);line-height:1.5">ลองใช้ช้อนตอนต้นมื้อก่อนนะคะ
+                        จะช่วยชะลอความอยากเติมรสได้ดีขึ้น</div>
+                    </div>
+                    <div style="background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--border)">
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                        <div style="font-size:10px;color:var(--accent3);font-weight:600"><svg
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;width:1em;height:1em">
+                            <path
+                              d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                          </svg> สังเกตพบ</div>
+                        <div style="font-size:10px;color:var(--text-muted)">3 วันที่แล้ว</div>
+                      </div>
+                      <div style="font-size:12px;color:var(--text);line-height:1.5">
+                        มื้อเย็นคุณมักใช้ระดับสูงกว่ามื้อกลางวัน ลองลดเหลือระดับ 3 ดูนะคะ</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bottom-nav">
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg></div>
+                    <div class="nav-label">หน้าแรก</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <path
+                          d="M7 2C5.3 3.7 4 6.2 4 9c0 2.8 1.2 5 3 6.3V22h2v-6.7C10.8 14 12 11.8 12 9c0-2.8-1.3-5.3-3-7H7z" />
+                        <path d="M17 2v6l-2 2v12" />
+                      </svg></div>
+                    <div class="nav-label">ช้อน</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                      </svg></div>
+                    <div class="nav-label">แนวโน้ม</div>
+                  </div>
+                  <div class="nav-item">
+                    <div class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        style="display:inline-block;vertical-align:middle;width:1em;height:1em"
+                        style="display:inline-block;vertical-align:middle;width:1.25em;height:1.25em">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg></div>
+                    <div class="nav-label">แผน</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-info">
+            <div class="phone-info-title">Coach Messages</div>
+            <div class="phone-info-desc">Personalized AI coaching feed with daily recommendations, progress
+              celebrations, behavioral tips, and observations — all driven by actual usage patterns.</div>
+          </div>
+        </div>
+
+      </div><!-- end screens-row 3 -->
+
+      <div
+        style="color:#AAAAAA;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;text-align:center;padding-bottom:16px">
+        TasteTune Spoon — UX/UI Prototype · 9 Screens · Following App Workflow
+      </div>
+
+    </div><!-- end canvas -->
+
+  </body>
+
+</html>
